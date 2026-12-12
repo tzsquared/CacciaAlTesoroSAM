@@ -2,7 +2,7 @@
 
 App Android per organizzare e giocare a una caccia al tesoro di gruppo, realizzata come progetto
 d'esame per il corso di Sviluppo Applicazioni Mobili (V. Gervasi, a.a. 2025/26).
-
+[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/tzsquared/cacciaaltesorosam?utm_source=readme&utm_medium=badge)
 ## Idea del gioco
 
 Un giocatore assume il ruolo di **master**: prepara una caccia visitando fisicamente dei luoghi in
