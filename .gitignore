@@ -13,3 +13,7 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Output del tool archify e archivi locali
+.archify/
+/app/src/*.zip

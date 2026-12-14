@@ -15,6 +15,22 @@ indicazioni finché non ci si avvicina al luogo giusto, poi fornisce un segnale 
 prossimità, e infine conferma l'arrivo sbloccando l'indizio successivo. Il gioco termina quando
 tutti i player trovano il tesoro o abbandonano.
 
+## Come funziona
+
+![Diagramma del funzionamento di Caccia al Tesoro SAM](docs/diagramma-funzionamento.svg)
+
+1. **Preparazione** — il master crea la caccia: per ogni luogo registra un indizio vocale
+   (MediaRecorder, file `.m4a`) e fissa la posizione GPS; spuntando «Tesoro» la caccia si chiude
+   e viene salvata in Room (tabelle `caccia` e `luogo`). Da «Le mie partite» si può rigiocare una
+   caccia già salvata.
+2. **Condivisione** — il telefono del master apre un server Bluetooth RFCOMM e resta visibile per
+   120 s; il player sceglie il master dalla lista dei dispositivi trovati e riceve prima il JSON
+   della caccia, poi i file audio degli indizi.
+3. **Gioco** — per ogni tappa vengono registrati due proximity alert: entro 25 m lo stato passa a
+   *VICINO*, entro 10 m il punto è trovato e si sblocca l'indizio successivo.
+4. **Risultati** — quando il player trova il tesoro o il tempo scade, invia via Bluetooth nome,
+   colore, tempo ed esito; il master li vede in classifica ordinati per tempo.
+
 ## Framework Android utilizzati
 
 - **Jetpack Compose** — interfaccia utente
